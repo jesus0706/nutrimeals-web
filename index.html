@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriMeals - Borrador Interfaces</title>
+    <link rel="stylesheet" href="CSS/nutrimeals.css">
+</head>
+<body>
+
+    <div id="home" class="container">
+        <h1>Bienvenido a NutriMeals</h1>
+        <p>Tu solución de comidas saludables a domicilio.</p>
+        <div class="btn-group">
+            <button class="btn-login" onclick="showForm('login')">Iniciar Sesión</button>
+            <button class="btn-register" onclick="showForm('register')">Registrarse</button>
+        </div>
+    </div>
+
+    <div id="login" class="container form-container">
+        <h1>Iniciar Sesión</h1>
+        <div class="input-group">
+            <label>Correo electrónico:</label>
+            <input type="email" placeholder="ejemplo@correo.com">
+        </div>
+        <div class="input-group">
+            <label>Contraseña:</label>
+            <input type="password">
+        </div>
+        <button class="submit-btn">Iniciar sesión</button>
+        <a href="#" class="back-link" onclick="showForm('home')">← Volver</a>
+    </div>
+
+    <div id="register" class="container form-container">
+        <h1>Registrarse</h1>
+        <div class="input-group">
+            <label>Nombre completo:</label>
+            <input type="text">
+        </div>
+        <div class="input-group">
+            <label>Correo electrónico:</label>
+            <input type="email">
+        </div>
+        <div class="input-group">
+            <label>Contraseña:</label>
+            <input type="password">
+        </div>
+        <button class="submit-btn">Registrarse</button>
+        <a href="#" class="back-link" onclick="showForm('home')">← Volver</a>
+    </div>
+
+    <script>
+        // Función simple para cambiar entre vistas
+        function showForm(viewId) {
+            // Ocultar todos los contenedores
+            document.querySelectorAll('.container').forEach(div => {
+                div.style.display = 'none';
+            });
+            // Mostrar el seleccionado
+            const activeView = document.getElementById(viewId);
+            activeView.style.display = 'block';
+            
+            // Ajuste para el home que usa flex
+            if(viewId === 'home') activeView.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
